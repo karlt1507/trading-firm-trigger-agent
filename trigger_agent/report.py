@@ -55,7 +55,7 @@ def write_markdown(scores: list[FirmScore], path: Path, top_n: int = 10, demo: b
         for n, s in enumerate(fs.signals, 1):
             lines.append(
                 f"{n}. {LABELS[s.signal_type]} · {s.title} · {s.published.isoformat()} · "
-                f"+{s.points:.0f} · [source]({s.url})"
+                f"+{s.points:.0f}  \n   Source: <{s.url}>"
             )
         if fs.opener:
             lines += ["", f"**Suggested opener** (to {persona_for(fs)}):", "", f"> {fs.opener}"]

@@ -21,9 +21,12 @@
 
 **Signals**
 
-1. Hiring: crypto derivatives · Crypto Derivatives Trader - Perpetuals · 2026-11-30 · +26 · [source](https://www.google.com/search?q=%22Northline+Capital%22+%22Crypto+Derivatives+Trader+-+Perpetuals%22+job)
-2. Crypto ETF market maker · Named in 497 for Example Spot Ether Trust · 2026-11-24 · +17 · [source](https://www.sec.gov/edgar/search/#/q=%22Northline%20Capital%22&forms=497,S-1)
-3. Hiring: execution infra · Low Latency Execution Engineer (Digital Assets) · 2026-11-27 · +13 · [source](https://www.google.com/search?q=%22Northline+Capital%22+%22Low+Latency+Execution+Engineer+%28Digital+Assets%29%22+job)
+1. Hiring: crypto derivatives · Crypto Derivatives Trader - Perpetuals · 2026-11-30 · +26  
+   Source: <https://www.google.com/search?q=%22Northline+Capital%22+%22Crypto+Derivatives+Trader+-+Perpetuals%22+job>
+2. Crypto ETF market maker · Named in 497 for Example Spot Ether Trust · 2026-11-24 · +17  
+   Source: <https://www.sec.gov/edgar/search/#/q=%22Northline%20Capital%22&forms=497,S-1>
+3. Hiring: execution infra · Low Latency Execution Engineer (Digital Assets) · 2026-11-27 · +13  
+   Source: <https://www.google.com/search?q=%22Northline+Capital%22+%22Low+Latency+Execution+Engineer+%28Digital+Assets%29%22+job>
 
 **Suggested opener** (to Head of Trading / Head of Derivatives):
 
@@ -37,9 +40,12 @@
 
 **Signals**
 
-1. Hiring: crypto derivatives · Crypto Futures Basis Trader · 2026-12-01 · +27 · [source](https://www.google.com/search?q=%22Basis+Labs%22+%22Crypto+Futures+Basis+Trader%22+job)
-2. Funding / expansion · Basis Labs raises $40M Series B to expand crypto relative-value desk · 2026-11-28 · +16 · [source](https://news.google.com/search?q=%22Basis+Labs+raises+%2440M+Series+B+to+expand+crypto+relative-value+desk%22)
-3. Hiring: treasury/ops · Treasury & Collateral Manager · 2026-11-21 · +7 · [source](https://www.google.com/search?q=%22Basis+Labs%22+%22Treasury+%26+Collateral+Manager%22+job)
+1. Hiring: crypto derivatives · Crypto Futures Basis Trader · 2026-12-01 · +27  
+   Source: <https://www.google.com/search?q=%22Basis+Labs%22+%22Crypto+Futures+Basis+Trader%22+job>
+2. Funding / expansion · Basis Labs raises $40M Series B to expand crypto relative-value desk · 2026-11-28 · +16  
+   Source: <https://news.google.com/search?q=%22Basis+Labs+raises+%2440M+Series+B+to+expand+crypto+relative-value+desk%22>
+3. Hiring: treasury/ops · Treasury & Collateral Manager · 2026-11-21 · +7  
+   Source: <https://www.google.com/search?q=%22Basis+Labs%22+%22Treasury+%26+Collateral+Manager%22+job>
 
 **Suggested opener** (to Head of Trading / Head of Derivatives):
 
@@ -53,8 +59,10 @@
 
 **Signals**
 
-1. New fund (Form D) · Form D filed: Meridian Peak Digital Fund LP · 2026-11-26 · +20 · [source](https://www.sec.gov/edgar/search/#/q=%22Meridian%20Peak%20Digital%20Fund%20LP%22&forms=D)
-2. Hiring: treasury/ops · Digital Asset Operations Analyst · 2026-11-23 · +7 · [source](https://www.google.com/search?q=%22Meridian+Peak+Partners%22+%22Digital+Asset+Operations+Analyst%22+job)
+1. New fund (Form D) · Form D filed: Meridian Peak Digital Fund LP · 2026-11-26 · +20  
+   Source: <https://www.sec.gov/edgar/search/#/q=%22Meridian%20Peak%20Digital%20Fund%20LP%22&forms=D>
+2. Hiring: treasury/ops · Digital Asset Operations Analyst · 2026-11-23 · +7  
+   Source: <https://www.google.com/search?q=%22Meridian+Peak+Partners%22+%22Digital+Asset+Operations+Analyst%22+job>
 
 **Suggested opener** (to Founder / CIO / COO):
 
@@ -68,8 +76,10 @@
 
 **Signals**
 
-1. Hiring: execution infra · FIX Engineer - Trading Infrastructure · 2026-11-13 · +7 · [source](https://www.google.com/search?q=%22Quarry+Trading%22+%22FIX+Engineer+-+Trading+Infrastructure%22+job)
-2. Hiring: crypto trading · Crypto Quant Researcher · 2026-10-29 · +4 · [source](https://www.google.com/search?q=%22Quarry+Trading%22+%22Crypto+Quant+Researcher%22+job)
+1. Hiring: execution infra · FIX Engineer - Trading Infrastructure · 2026-11-13 · +7  
+   Source: <https://www.google.com/search?q=%22Quarry+Trading%22+%22FIX+Engineer+-+Trading+Infrastructure%22+job>
+2. Hiring: crypto trading · Crypto Quant Researcher · 2026-10-29 · +4  
+   Source: <https://www.google.com/search?q=%22Quarry+Trading%22+%22Crypto+Quant+Researcher%22+job>
 
 **Suggested opener** (to CTO / Head of Trading Technology):
 
@@ -83,7 +93,8 @@
 
 **Signals**
 
-1. New license · Tidewater Markets granted license under MiCA, plans EU options desk · 2026-11-29 · +18 · [source](https://news.google.com/search?q=%22Tidewater+Markets+granted+license+under+MiCA%2C+plans+EU+options+desk%22)
+1. New license · Tidewater Markets granted license under MiCA, plans EU options desk · 2026-11-29 · +18  
+   Source: <https://news.google.com/search?q=%22Tidewater+Markets+granted+license+under+MiCA%2C+plans+EU+options+desk%22>
 
 **Suggested opener** (to COO / Head of Business Development):
 
@@ -97,7 +108,8 @@
 
 **Signals**
 
-1. New fund (Form D) · Form D filed: Halyard Volatility Fund LP · 2026-11-28 · +22 · [source](https://www.sec.gov/edgar/search/#/q=%22Halyard%20Volatility%20Fund%20LP%22&forms=D)
+1. New fund (Form D) · Form D filed: Halyard Volatility Fund LP · 2026-11-28 · +22  
+   Source: <https://www.sec.gov/edgar/search/#/q=%22Halyard%20Volatility%20Fund%20LP%22&forms=D>
 
 **Suggested opener** (to Founder / CIO / COO):
 
