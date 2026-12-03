@@ -1,0 +1,60 @@
+# How each kind of public signal is detected and weighted.
+#
+# weight:   how strongly the signal predicts a near-term venue/counterparty need (0-40)
+# keywords: matched case-insensitively against job titles / headlines / filing text
+# angle:    the sales angle this signal opens for a (fictional) exchange, "ExampleX"
+
+recency_half_life_days: 14     # a signal loses half its weight every N days
+lookback_days: 60              # ignore anything older than this
+stack_bonus_per_type: 8        # extra points for each additional distinct signal type
+
+signal_types:
+  hiring_crypto_derivatives:
+    weight: 30
+    keywords: [perpetual, perps, crypto futures, crypto options, digital asset derivatives, crypto derivatives]
+    angle: "Building a crypto derivatives book: lead with perps/futures liquidity, cross-margin and portfolio margin."
+
+  hiring_crypto_trading:
+    weight: 25
+    keywords: [crypto trader, digital asset trader, crypto trading, digital assets trading, crypto quant, crypto market making]
+    angle: "Expanding crypto trading: lead with spot depth, fee tiers for market makers and fast onboarding."
+
+  hiring_execution_infra:
+    weight: 18
+    keywords: [low latency, execution engineer, trading infrastructure, fix engineer, colocation, co-location, connectivity]
+    angle: "Investing in execution infrastructure: lead with FIX/WebSocket APIs, rate limits and co-location."
+
+  hiring_treasury_ops:
+    weight: 12
+    keywords: [treasury, collateral, settlement, digital asset operations, crypto operations]
+    angle: "Scaling crypto ops: lead with off-exchange settlement, custody and collateral efficiency."
+
+  new_fund_filing:
+    weight: 28
+    keywords: [digital asset, crypto, bitcoin, ether]
+    angle: "New fund being raised: get in early on venue selection, custody and financing before go-live."
+
+  etf_market_maker:
+    weight: 26
+    keywords: [authorized participant, lead market maker, liquidity provider]
+    angle: "Named on a crypto ETF: lead with hedging liquidity for creations/redemptions and settlement."
+
+  funding_or_expansion_news:
+    weight: 20
+    keywords: [raises, funding round, expands, launches crypto, enters crypto, new office, opens desk]
+    angle: "Fresh capital or expansion: they're choosing new venues and counterparties now."
+
+  regulatory_license:
+    weight: 22
+    keywords: [registered with the cftc, nfa member, mica license, casp authorization, bitlicense, granted license]
+    angle: "Newly licensed: unlocks new products and clients; lead with regulated-venue access."
+
+# Multiplier by firm type: how well each type fits a derivatives-heavy exchange.
+firm_type_fit:
+  market_maker: 1.15
+  crypto_native_mm: 1.15
+  hft: 1.10
+  basis_trader: 1.10
+  prop: 1.00
+  hedge_fund: 0.95
+  unknown: 0.85

@@ -1,0 +1,43 @@
+# Target trading firms to monitor.
+#
+# type: market_maker | hft | prop | hedge_fund | crypto_native_mm | basis_trader
+# ats:  public job board the firm uses. Find the token in the careers URL:
+#         boards.greenhouse.io/<token>   -> greenhouse
+#         jobs.lever.co/<token>          -> lever
+#         jobs.ashbyhq.com/<token>       -> ashby
+# aliases: other names used in filings and news (used for matching).
+#
+# The entries below are FICTIONAL examples that match the demo fixtures.
+# Replace them with your own targets and verify each ATS token by opening
+# the careers page before running live.
+
+firms:
+  - name: Northline Capital
+    type: market_maker
+    aliases: [Northline Capital LLC, Northline]
+    ats: {provider: greenhouse, token: northlinecapital}
+
+  - name: Basis Labs
+    type: basis_trader
+    aliases: [Basis Labs Ltd]
+    ats: {provider: lever, token: basislabs}
+
+  - name: Quarry Trading
+    type: hft
+    aliases: [Quarry Trading LP, Quarry]
+    ats: {provider: ashby, token: quarrytrading}
+
+  - name: Meridian Peak Partners
+    type: hedge_fund
+    aliases: [Meridian Peak, Meridian Peak Digital Fund]
+    ats: {provider: greenhouse, token: meridianpeak}
+
+  - name: Tidewater Markets
+    type: crypto_native_mm
+    aliases: [Tidewater]
+    ats: {provider: lever, token: tidewatermarkets}
+
+  - name: Copperleaf Securities
+    type: prop
+    aliases: [Copperleaf]
+    ats: {provider: greenhouse, token: copperleaf}
