@@ -32,6 +32,8 @@ Given public signals about a trading firm, write:
    one signal naturally, offering one concrete, relevant thing, and ending with
    a low-friction ask. Sound like a peer who knows market structure, not a vendor.
 
+Only use facts from the signals given; do not invent details.
+
 Return exactly:
 BRIEF: ...
 OPENER: ..."""
@@ -39,7 +41,7 @@ OPENER: ..."""
 
 def _signal_lines(fs: FirmScore) -> str:
     return "\n".join(
-        f"- [{s.signal_type}] {s.title} ({s.published.isoformat()}, {s.source})"
+        f"- [{s.signal_type}] {s.title} ({s.published.isoformat()}, {s.source}: {s.url})"
         for s in fs.signals
     )
 

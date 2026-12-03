@@ -4,6 +4,7 @@ from datetime import date, timedelta
 
 from trigger_agent.classify import classify
 from trigger_agent.collectors import collect_fixtures
+from trigger_agent.links import ensure_links
 from trigger_agent.config import load_signal_config, load_watchlist
 from trigger_agent.models import RawItem
 from trigger_agent.scoring import score_firms
@@ -51,6 +52,21 @@ class TestScoring(unittest.TestCase):
         self.assertEqual(scores[0].firm.name, "Northline Capital")
         self.assertTrue(any(not s.firm.on_watchlist for s in scores))
         self.assertTrue(all(0 <= s.score <= 100 for s in scores))
+
+
+class TestLinks(unittest.TestCase):
+    def test_every_signal_has_a_source_link(self):
+        items = collect_fixtures()
+        ensure_links(items, {}, demo=True)
+        sigs = classify(items, CFG)
+        self.assertTrue(sigs)
+        self.assertTrue(all(s.url.startswith("https://") for s in sigs))
+
+    def test_direct_link_is_kept(self):
+        item = job("Northline Capital", "Crypto Derivatives Trader")
+        item.url = "https://example.com/job/1"
+        ensure_links([item], {}, demo=False)
+        self.assertEqual(item.url, "https://example.com/job/1")
 
 
 if __name__ == "__main__":

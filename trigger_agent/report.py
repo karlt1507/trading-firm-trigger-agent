@@ -28,7 +28,11 @@ def _bar(score: float) -> str:
 def write_markdown(scores: list[FirmScore], path: Path, top_n: int = 10, demo: bool = False) -> None:
     lines = [f"# Trading firm trigger report — {date.today().isoformat()}", ""]
     if demo:
-        lines += ["> **Demo run.** All firms and events below are fictional sample data.", ""]
+        lines += [
+            "> **Demo run.** All firms and events below are fictional sample data. "
+            "Source links open the public search the agent would run; live runs link "
+            "straight to the job posting, SEC filing or article.", "",
+        ]
     lines += [
         "| Rank | Firm | Type | Score | Signals | Contact |",
         "|---:|---|---|---|---|---|",
@@ -45,11 +49,14 @@ def write_markdown(scores: list[FirmScore], path: Path, top_n: int = 10, demo: b
     for i, fs in enumerate(scores[:top_n], 1):
         lines += [f"## {i}. {fs.firm.name} — {fs.score:.0f}/100", ""]
         if fs.brief:
-            lines += [f"**Why now:** {fs.brief}", ""]
+            refs = " ".join(f"[[{n}]]({s.url})" for n, s in enumerate(fs.signals, 1))
+            lines += [f"**Why now:** {fs.brief} {refs}", ""]
         lines += [f"**Angle:** {fs.angles[0]}", "", "**Signals**", ""]
-        for s in fs.signals:
-            link = f"[{s.title}]({s.url})" if s.url else s.title
-            lines.append(f"- {LABELS[s.signal_type]} · {link} · {s.published.isoformat()} · +{s.points:.0f}")
+        for n, s in enumerate(fs.signals, 1):
+            lines.append(
+                f"{n}. {LABELS[s.signal_type]} · {s.title} · {s.published.isoformat()} · "
+                f"+{s.points:.0f} · [source]({s.url})"
+            )
         if fs.opener:
             lines += ["", f"**Suggested opener** (to {persona_for(fs)}):", "", f"> {fs.opener}"]
         lines.append("")
@@ -61,9 +68,23 @@ def write_csv(scores: list[FirmScore], path: Path) -> None:
     with path.open("w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["rank", "firm", "type", "score", "on_watchlist", "signal_types",
-                    "top_signal", "top_signal_url", "contact_persona", "angle", "why_now", "opener"])
+                    "top_signal", "top_signal_url", "all_source_urls", "contact_persona", "angle",
+                    "why_now", "opener"])
         for i, fs in enumerate(scores, 1):
             top = fs.signals[0]
             w.writerow([i, fs.firm.name, fs.firm.type, fs.score, fs.firm.on_watchlist,
-                        "; ".join(fs.signal_types), top.title, top.url, persona_for(fs),
+                        "; ".join(fs.signal_types), top.title, top.url,
+                        " | ".join(s.url for s in fs.signals), persona_for(fs),
                         fs.angles[0], fs.brief, fs.opener])
+
+
+def write_signals_csv(scores: list[FirmScore], path: Path) -> None:
+    """One row per signal, each with the link to where it was found."""
+    with path.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["firm", "firm_score", "signal_type", "title", "published", "points",
+                    "source", "source_url"])
+        for fs in scores:
+            for s in fs.signals:
+                w.writerow([fs.firm.name, fs.score, s.signal_type, s.title,
+                            s.published.isoformat(), s.points, s.source, s.url])

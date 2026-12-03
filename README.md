@@ -50,7 +50,7 @@ All weights, keywords and angles are in [`config/signals.yaml`](config/signals.y
 
 ## Sample output
 
-From a demo run (fictional firms; see the [full report](examples/sample_report.md)):
+From a demo run (fictional firms; see the [full report](examples/sample_report.md), [firm CSV](examples/sample_report.csv) and [signals CSV](examples/sample_signals.csv)):
 
 | Rank | Firm | Type | Score | Signals | Contact |
 |---:|---|---|---|---|---|
@@ -59,11 +59,11 @@ From a demo run (fictional firms; see the [full report](examples/sample_report.m
 | 3 | Meridian Peak Partners | hedge fund | `███░░░░░░░` 33 | Hiring: treasury/ops, New fund (Form D) | Founder / CIO / COO |
 | 6 | Halyard Volatility Fund LP 🆕 | unknown | `██░░░░░░░░` 19 | New fund (Form D) | Founder / CIO / COO |
 
-> **Why now:** Northline Capital is named as a market maker on a crypto ETF, hiring for crypto derivatives and building out execution infrastructure. Three or more independent signals in one window: venue and counterparty decisions are likely being made now.
+> **Why now:** Northline Capital is named as a market maker on a crypto ETF, hiring for crypto derivatives and building out execution infrastructure. Three or more independent signals in one window: venue and counterparty decisions are likely being made now. [1] [2] [3]
 >
 > **Opener:** Saw the Crypto Derivatives Trader - Perpetuals opening — looks like the derivatives book is growing. Desks at that stage usually hit the same two questions early: where the perps depth is, and whether margin nets across spot and futures. Happy to walk through how ExampleX handles cross-margin and API limits for firms like yours. Worth 15 minutes next week?
 
-With an Anthropic API key, Claude writes the briefs and openers from the actual signals. Without one, the agent uses rule-based templates (shown above), so anyone who clones the repo can run it.
+Each [n] links to the source of that signal. With an Anthropic API key, Claude writes the briefs and openers from the actual signals. Without one, the agent uses rule-based templates (shown above), so anyone who clones the repo can run it.
 
 ## Run it
 
@@ -82,7 +82,15 @@ python -m trigger_agent
 python -m trigger_agent --sources jobs,edgar --top 15 --no-llm
 ```
 
-Reports are written to `output/` as Markdown (to read) and CSV (to import into a CRM).
+Every run writes three files to `output/`, and **every signal in every file links to where the agent found it**:
+
+| File | What's in it |
+|---|---|
+| `triggers-<date>.md` | Ranked report: why now (with numbered source links), angle, signals, opener |
+| `triggers-<date>.csv` | One row per firm for CRM import, with the top source and all source URLs |
+| `triggers-<date>-signals.csv` | One row per signal: firm, type, title, date, points, source URL |
+
+Live runs link straight to the job posting, the SEC filing folder or the news article. If a source returns no direct link, the agent builds a link to the public search page that surfaces it, so a rep can always click through and check.
 
 Run the tests: `python -m unittest discover -s tests -t .`
 
@@ -101,6 +109,7 @@ trigger_agent/
   classify.py      raw items → typed signals
   scoring.py       firm-level trigger score
   enrich.py        why-now brief, contact persona, opener (Claude or rules)
+  links.py         guarantees a source link on every signal
   report.py        Markdown + CSV output
   cli.py           python -m trigger_agent
 fixtures/          fictional demo data

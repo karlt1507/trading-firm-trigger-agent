@@ -1,0 +1,13 @@
+firm,firm_score,signal_type,title,published,points,source,source_url
+Northline Capital,82.8,hiring_crypto_derivatives,Crypto Derivatives Trader - Perpetuals,2026-11-30,25.9,greenhouse,https://www.google.com/search?q=%22Northline+Capital%22+%22Crypto+Derivatives+Trader+-+Perpetuals%22+job
+Northline Capital,82.8,etf_market_maker,Named in 497 for Example Spot Ether Trust,2026-11-24,16.7,edgar,"https://www.sec.gov/edgar/search/#/q=%22Northline%20Capital%22&forms=497,S-1"
+Northline Capital,82.8,hiring_execution_infra,Low Latency Execution Engineer (Digital Assets),2026-11-27,13.4,greenhouse,https://www.google.com/search?q=%22Northline+Capital%22+%22Low+Latency+Execution+Engineer+%28Digital+Assets%29%22+job
+Basis Labs,71.9,hiring_crypto_derivatives,Crypto Futures Basis Trader,2026-12-01,27.2,lever,https://www.google.com/search?q=%22Basis+Labs%22+%22Crypto+Futures+Basis+Trader%22+job
+Basis Labs,71.9,funding_or_expansion_news,Basis Labs raises $40M Series B to expand crypto relative-value desk,2026-11-28,15.6,news,https://news.google.com/search?q=%22Basis+Labs+raises+%2440M+Series+B+to+expand+crypto+relative-value+desk%22
+Basis Labs,71.9,hiring_treasury_ops,Treasury & Collateral Manager,2026-11-21,6.6,lever,https://www.google.com/search?q=%22Basis+Labs%22+%22Treasury+%26+Collateral+Manager%22+job
+Meridian Peak Partners,33.3,new_fund_filing,Form D filed: Meridian Peak Digital Fund LP,2026-11-26,19.8,edgar,https://www.sec.gov/edgar/search/#/q=%22Meridian%20Peak%20Digital%20Fund%20LP%22&forms=D
+Meridian Peak Partners,33.3,hiring_treasury_ops,Digital Asset Operations Analyst,2026-11-23,7.3,greenhouse,https://www.google.com/search?q=%22Meridian+Peak+Partners%22+%22Digital+Asset+Operations+Analyst%22+job
+Quarry Trading,21.0,hiring_execution_infra,FIX Engineer - Trading Infrastructure,2026-11-13,6.7,ashby,https://www.google.com/search?q=%22Quarry+Trading%22+%22FIX+Engineer+-+Trading+Infrastructure%22+job
+Quarry Trading,21.0,hiring_crypto_trading,Crypto Quant Researcher,2026-10-29,4.4,ashby,https://www.google.com/search?q=%22Quarry+Trading%22+%22Crypto+Quant+Researcher%22+job
+Tidewater Markets,20.7,regulatory_license,"Tidewater Markets granted license under MiCA, plans EU options desk",2026-11-29,18.0,news,https://news.google.com/search?q=%22Tidewater+Markets+granted+license+under+MiCA%2C+plans+EU+options+desk%22
+Halyard Volatility Fund LP,18.6,new_fund_filing,Form D filed: Halyard Volatility Fund LP,2026-11-28,21.9,edgar,https://www.sec.gov/edgar/search/#/q=%22Halyard%20Volatility%20Fund%20LP%22&forms=D

@@ -48,7 +48,7 @@ def _filing_url(src: dict, hit_id: str) -> str:
     adsh = (src.get("adsh") or hit_id.split(":")[0]).replace("-", "")
     if ciks:
         return f"https://www.sec.gov/Archives/edgar/data/{int(ciks[0])}/{adsh}/"
-    return "https://efts.sec.gov/LATEST/search-index"
+    return "https://www.sec.gov/edgar/search/#/q=" + "%22" + str(src.get("adsh", "")) + "%22"
 
 
 def _clean_name(display_name: str) -> str:

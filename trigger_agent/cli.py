@@ -16,7 +16,8 @@ from . import collectors
 from .classify import classify
 from .config import ROOT, load_signal_config, load_watchlist
 from .enrich import enrich
-from .report import write_csv, write_markdown
+from .links import ensure_links
+from .report import write_csv, write_markdown, write_signals_csv
 from .scoring import score_firms
 
 ALL_SOURCES = ["jobs", "edgar", "news"]
@@ -55,6 +56,8 @@ def main(argv: list[str] | None = None) -> None:
             items += collectors.collect_news(watchlist, lookback)
         print(f"Collected {len(items)} raw items")
 
+    ats_by_firm = {n.lower(): f.ats for f in watchlist for n in f.names() if f.ats}
+    ensure_links(items, ats_by_firm, demo=args.demo)
     signals = classify(items, cfg)
     print(f"Classified {len(signals)} buying signals")
 
@@ -66,8 +69,13 @@ def main(argv: list[str] | None = None) -> None:
     stem = f"{'demo' if args.demo else 'triggers'}-{date.today().isoformat()}"
     write_markdown(scores, out / f"{stem}.md", top_n=args.top, demo=args.demo)
     write_csv(scores, out / f"{stem}.csv")
+    write_signals_csv(scores, out / f"{stem}-signals.csv")
 
-    print(f"\nTop firms:")
+    print("\nTop firms:")
     for i, fs in enumerate(scores[: min(args.top, 5)], 1):
         print(f"  {i}. {fs.firm.name:<28} {fs.score:>5.1f}  {', '.join(fs.signal_types)}")
-    print(f"\nReport: {out / (stem + '.md')}")
+        for s in fs.signals:
+            print(f"       - {s.title}\n         {s.url}")
+    print(f"\nReport:  {out / (stem + '.md')}")
+    print(f"CSV:     {out / (stem + '.csv')}  (one row per firm)")
+    print(f"Signals: {out / (stem + '-signals.csv')}  (one row per signal, with source link)")
