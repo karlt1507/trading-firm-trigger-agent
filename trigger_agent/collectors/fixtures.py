@@ -1,27 +1,28 @@
-"""Demo mode: load synthetic items so the pipeline runs with no network.
+"""Sample mode: replay a saved snapshot of real public data, no network needed.
 
-Dates are stored as `days_ago` so the demo always looks current.
-All firms and events in the fixture file are fictional.
+fixtures/sample_real_items.json holds real job posts, SEC filings and news
+collected on its `as_of` date, each with a link to its source. Scoring runs
+as of that date so the sample report is reproducible.
 """
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from ..models import RawItem
 
-FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "demo_items.json"
+SNAPSHOT = Path(__file__).resolve().parents[2] / "fixtures" / "sample_real_items.json"
 
 
-def collect_fixtures(path: Path | None = None) -> list[RawItem]:
-    rows = json.loads((path or FIXTURE).read_text())
-    today = date.today()
-    return [
+def collect_fixtures(path: Path | None = None) -> tuple[list[RawItem], date]:
+    data = json.loads((path or SNAPSHOT).read_text())
+    items = [
         RawItem(
-            firm=r["firm"], source=r["source"], kind=r["kind"], title=r["title"],
+            firm=r["firm"], source=r["source"], kind=r["kind"], title=r["title"].strip(),
             url=r.get("url", ""), text=r.get("text", ""),
-            published=today - timedelta(days=r["days_ago"]),
+            published=date.fromisoformat(r["published"]),
         )
-        for r in rows
+        for r in data["items"]
     ]
+    return items, date.fromisoformat(data["as_of"])

@@ -10,7 +10,7 @@ from .models import FirmScore
 
 LABELS = {
     "hiring_crypto_derivatives": "Hiring: crypto derivatives",
-    "hiring_crypto_trading": "Hiring: crypto trading",
+    "hiring_crypto_trading": "Hiring: crypto team",
     "hiring_execution_infra": "Hiring: execution infra",
     "hiring_treasury_ops": "Hiring: treasury/ops",
     "new_fund_filing": "New fund (Form D)",
@@ -25,13 +25,14 @@ def _bar(score: float) -> str:
     return "█" * filled + "░" * (10 - filled)
 
 
-def write_markdown(scores: list[FirmScore], path: Path, top_n: int = 10, demo: bool = False) -> None:
-    lines = [f"# Trading firm trigger report — {date.today().isoformat()}", ""]
+def write_markdown(scores: list[FirmScore], path: Path, top_n: int = 10, demo: bool = False,
+                   run_date: date | None = None, no_signal: list[str] | None = None) -> None:
+    lines = [f"# Trading firm trigger report — {(run_date or date.today()).isoformat()}", ""]
     if demo:
         lines += [
-            "> **Demo run.** All firms and events below are fictional sample data. "
-            "Source links open the public search the agent would run; live runs link "
-            "straight to the job posting, SEC filing or article.", "",
+            "> **Sample run** on a snapshot of real public data collected on this date: "
+            "job-board APIs (Greenhouse, Lever), SEC EDGAR and news. Every signal links "
+            "to its source. Postings may have closed since.", "",
         ]
     lines += [
         "| Rank | Firm | Type | Score | Signals | Contact |",
@@ -44,7 +45,10 @@ def write_markdown(scores: list[FirmScore], path: Path, top_n: int = 10, demo: b
             f"`{_bar(fs.score)}` {fs.score:.0f} | "
             f"{', '.join(LABELS[t] for t in fs.signal_types)} | {persona_for(fs)} |"
         )
-    lines += ["", "🆕 = discovered from filings, not on the watchlist", ""]
+    lines += ["", "🆕 = discovered from filings, not on the watchlist"]
+    if no_signal:
+        lines += ["", f"Checked with no signals in the window: {', '.join(no_signal)}"]
+    lines.append("")
 
     for i, fs in enumerate(scores[:top_n], 1):
         lines += [f"## {i}. {fs.firm.name} — {fs.score:.0f}/100", ""]

@@ -66,6 +66,8 @@ def collect_new_funds(lookback_days: int) -> list[RawItem]:
         return items
     for h in hits:
         src = h.get("_source", {})
+        if src.get("form", "D") != "D":  # skip D/A amendments: only new raises are triggers
+            continue
         names = src.get("display_names") or ["Unknown filer"]
         items.append(RawItem(
             firm=_clean_name(names[0]), source="edgar", kind="filing",

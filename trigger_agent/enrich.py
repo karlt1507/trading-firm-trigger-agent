@@ -52,13 +52,13 @@ def persona_for(fs: FirmScore) -> str:
 
 PHRASES = {
     "hiring_crypto_derivatives": "hiring for crypto derivatives",
-    "hiring_crypto_trading": "hiring crypto traders",
+    "hiring_crypto_trading": "hiring for its crypto team",
     "hiring_execution_infra": "building out execution infrastructure",
     "hiring_treasury_ops": "staffing up crypto treasury and ops",
     "new_fund_filing": "raising a new digital asset fund",
     "etf_market_maker": "named as a market maker on a crypto ETF",
-    "funding_or_expansion_news": "newly funded or expanding",
-    "regulatory_license": "newly licensed",
+    "funding_or_expansion_news": "in the news for funding or expansion",
+    "regulatory_license": "newly registered or licensed",
 }
 
 # Rule-based openers keyed by the strongest signal. {title} = that signal's title.
@@ -70,9 +70,9 @@ OPENERS = {
         "how ExampleX handles cross-margin and API limits for firms like yours. Worth 15 minutes next week?"
     ),
     "hiring_crypto_trading": (
-        "Noticed you're hiring for {title}. When a desk adds crypto coverage, venue choice "
-        "and fee tier usually get locked in during the first month. I can share what depth "
-        "and maker economics look like on ExampleX for your style of flow. Open to a quick call?"
+        "Noticed the {title} opening. When a firm grows its crypto team, venue choice "
+        "and fee tier usually get locked in early. I can share what depth and maker "
+        "economics look like on ExampleX for your style of flow. Open to a quick call?"
     ),
     "hiring_execution_infra": (
         "Saw the {title} role — sounds like you're investing in execution. If venue "
@@ -80,7 +80,7 @@ OPENERS = {
         "details and co-location options in one pass. Want me to send them over?"
     ),
     "hiring_treasury_ops": (
-        "Noticed the {title} hire. Collateral sitting on exchanges is usually the first "
+        "Noticed the {title} opening. Collateral sitting on exchanges is usually the first "
         "thing a growing crypto ops team tries to fix. Happy to show how off-exchange "
         "settlement works on ExampleX. Worth 15 minutes?"
     ),
@@ -119,6 +119,7 @@ def _fallback(fs: FirmScore) -> tuple[str, str]:
     listed = kinds[0] if len(kinds) == 1 else ", ".join(kinds[:-1]) + " and " + kinds[-1]
     brief = f"{fs.firm.name} is {listed}. {read}"
     title = top.title.split(": ", 1)[-1] if top.signal_type == "new_fund_filing" else top.title
+    title = title.split(" | ", 1)[-1]  # "Finance | Senior Analyst" -> "Senior Analyst"
     if top.signal_type == "etf_market_maker":
         title = title[0].lower() + title[1:]
     opener = OPENERS.get(top.signal_type, OPENERS["funding_or_expansion_news"]).format(title=title)

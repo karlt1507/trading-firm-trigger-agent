@@ -1,0 +1,150 @@
+{
+ "as_of": "2026-12-02",
+ "note": "Real public data collected on 2026-12-02 from Greenhouse and Lever job-board APIs, SEC EDGAR full-text search and news coverage. Every item links to its source. Job dates are the posting's last-updated date from the job board API. Job URLs on jumptrading.com and hudsonrivertrading.com render with JavaScript; open them in a browser.",
+ "items": [
+  {
+   "firm": "DRW",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-10-01",
+   "title": "Senior Software Engineer, Low Latency",
+   "text": "Singapore",
+   "url": "https://job-boards.greenhouse.io/drweng/jobs/8246711"
+  },
+  {
+   "firm": "DRW",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-09-29",
+   "title": "Crypto Wallet Operations Specialist",
+   "text": "Remote - Cayman Islands",
+   "url": "https://job-boards.greenhouse.io/drweng/jobs/8238250"
+  },
+  {
+   "firm": "DRW",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-09-07",
+   "title": "Business Development Manager, Cryptoassets",
+   "text": "Singapore",
+   "url": "https://job-boards.greenhouse.io/drweng/jobs/8176062"
+  },
+  {
+   "firm": "DRW",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-11-23",
+   "title": "Crypto Associate Relationship Manager - Electronic Trading",
+   "text": "New York, Greenwich",
+   "url": "https://job-boards.greenhouse.io/drweng/jobs/8038392"
+  },
+  {
+   "firm": "DRW",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-08-19",
+   "title": "Senior Software Engineer, Unified Platform - Digital Assets",
+   "text": "London",
+   "url": "https://job-boards.greenhouse.io/drweng/jobs/8096176"
+  },
+  {
+   "firm": "Jump Trading",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-10-27",
+   "title": "Finance | Senior Accounting Analyst, Digital Assets",
+   "text": "Chicago",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8306516"
+  },
+  {
+   "firm": "Jump Trading",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-08-08",
+   "title": "Campus Crypto Researcher (Full-Time)",
+   "text": "London",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=7217856"
+  },
+  {
+   "firm": "Hudson River Trading",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-08-07",
+   "title": "Crypto Business Operations Manager",
+   "text": "Singapore",
+   "url": "https://www.hudsonrivertrading.com/careers/job/?gh_jid=8002109"
+  },
+  {
+   "firm": "Hudson River Trading",
+   "source": "greenhouse",
+   "kind": "job",
+   "published": "2026-10-01",
+   "title": "Senior Network Engineer - Low Latency Trading",
+   "text": "Chicago; London; New York; Singapore",
+   "url": "https://www.hudsonrivertrading.com/careers/job/?gh_jid=1248067"
+  },
+  {
+   "firm": "Wintermute",
+   "source": "lever",
+   "kind": "job",
+   "published": "2026-09-03",
+   "title": "Algorithmic Trader",
+   "text": "Trading New York",
+   "url": "https://jobs.lever.co/wintermute-trading/28c7e15f-b3a0-48c6-8322-2e9f25371fd0"
+  },
+  {
+   "firm": "Wintermute",
+   "source": "lever",
+   "kind": "job",
+   "published": "2026-09-02",
+   "title": "Business Development & Partnerships \u2014 Manager/Director",
+   "text": "Business Development New York",
+   "url": "https://jobs.lever.co/wintermute-trading/4061bae9-2cde-4047-8fc2-eae2fb24c070"
+  },
+  {
+   "firm": "Wintermute",
+   "source": "news",
+   "kind": "news",
+   "published": "2026-08-06",
+   "title": "Wintermute registers as SEC broker-dealer to trade stocks, options and crypto ETFs",
+   "text": "",
+   "url": "https://www.theblock.co/news/regulation/2026-08-06-wintermute-registers-as-sec-broker-dealer-to-trade-stocks-options-and-crypto-etfs-411060"
+  },
+  {
+   "firm": "Wintermute",
+   "source": "news",
+   "kind": "news",
+   "published": "2026-08-13",
+   "title": "Wintermute Plans $1 Billion AI Buildout as It Expands Beyond Crypto",
+   "text": "",
+   "url": "https://coin360.com/news/wintermute-ai-infrastructure-tradfi-expansion"
+  },
+  {
+   "firm": "Franklin Crypto Liquid Opportunities LP",
+   "source": "edgar",
+   "kind": "filing",
+   "published": "2026-11-09",
+   "title": "Form D filed: Franklin Crypto Liquid Opportunities LP",
+   "text": "digital asset crypto new fund",
+   "url": "https://www.sec.gov/Archives/edgar/data/2159549/000215954926000001/"
+  },
+  {
+   "firm": "Franklin Crypto Liquid Opportunities Onshore LP",
+   "source": "edgar",
+   "kind": "filing",
+   "published": "2026-11-09",
+   "title": "Form D filed: Franklin Crypto Liquid Opportunities Onshore LP",
+   "text": "digital asset crypto new fund",
+   "url": "https://www.sec.gov/Archives/edgar/data/2159556/000215955626000001/"
+  },
+  {
+   "firm": "Franklin Crypto Liquid Opportunities Offshore Ltd",
+   "source": "edgar",
+   "kind": "filing",
+   "published": "2026-11-09",
+   "title": "Form D filed: Franklin Crypto Liquid Opportunities Offshore Ltd",
+   "text": "digital asset crypto new fund",
+   "url": "https://www.sec.gov/Archives/edgar/data/2159560/000215956026000001/"
+  }
+ ]
+}

@@ -50,20 +50,23 @@ All weights, keywords and angles are in [`config/signals.yaml`](config/signals.y
 
 ## Sample output
 
-From a demo run (fictional firms; see the [full report](examples/sample_report.md), [firm CSV](examples/sample_report.csv) and [signals CSV](examples/sample_signals.csv)):
+A real run on public data collected on **2 December 2026**: live job-board APIs (Greenhouse, Lever), SEC EDGAR and news. Every signal links to the actual posting, filing or article. See the [full report](examples/sample_report.md), [firm CSV](examples/sample_report.csv) and [signals CSV](examples/sample_signals.csv).
 
 | Rank | Firm | Type | Score | Signals | Contact |
 |---:|---|---|---|---|---|
-| 1 | Northline Capital | market maker | `████████░░` 83 | Crypto ETF market maker, Hiring: crypto derivatives, Hiring: execution infra | Head of Trading / Head of Derivatives |
-| 2 | Basis Labs | basis trader | `███████░░░` 72 | Funding / expansion, Hiring: crypto derivatives, Hiring: treasury/ops | Head of Trading / Head of Derivatives |
-| 3 | Meridian Peak Partners | hedge fund | `███░░░░░░░` 33 | Hiring: treasury/ops, New fund (Form D) | Founder / CIO / COO |
-| 6 | Halyard Volatility Fund LP 🆕 | unknown | `██░░░░░░░░` 19 | New fund (Form D) | Founder / CIO / COO |
+| 1 | DRW | market maker | `█████░░░░░` 50 | Hiring: crypto team, Hiring: execution infra, Hiring: treasury/ops | Head of Trading / Head of Digital Assets |
+| 2 | Wintermute | crypto native mm | `███░░░░░░░` 27 | Funding / expansion, Hiring: crypto team, New license | Head of Trading / Head of Digital Assets |
+| 3 | Franklin Crypto Liquid Opportunities 🆕 | unknown | `██░░░░░░░░` 24 | New fund (Form D) | Founder / CIO / COO |
+| 4 | Jump Trading | hft | `██░░░░░░░░` 17 | Hiring: crypto team, Hiring: treasury/ops | Head of Treasury / COO |
+| 5 | Hudson River Trading | hft | `█░░░░░░░░░` 14 | Hiring: execution infra, Hiring: treasury/ops | CTO / Head of Trading Technology |
 
-> **Why now:** Northline Capital is named as a market maker on a crypto ETF, hiring for crypto derivatives and building out execution infrastructure. Three or more independent signals in one window: venue and counterparty decisions are likely being made now. [1] [2] [3]
+Akuna Capital was checked too and had no crypto signals, so it's left out. Franklin Crypto Liquid Opportunities wasn't on the watchlist: the agent found its three new Form D filings (onshore, offshore and main fund, filed 9 Nov 2026) and grouped them into one firm.
+
+> **Why now:** DRW is hiring for its crypto team, building out execution infrastructure and staffing up crypto treasury and ops. [[1]](https://job-boards.greenhouse.io/drweng/jobs/8038392) [[2]](https://job-boards.greenhouse.io/drweng/jobs/8246711) [[3]](https://job-boards.greenhouse.io/drweng/jobs/8238250) [[4]](https://job-boards.greenhouse.io/drweng/jobs/8176062) [[5]](https://job-boards.greenhouse.io/drweng/jobs/8096176)
 >
-> **Opener:** Saw the Crypto Derivatives Trader - Perpetuals opening — looks like the derivatives book is growing. Desks at that stage usually hit the same two questions early: where the perps depth is, and whether margin nets across spot and futures. Happy to walk through how ExampleX handles cross-margin and API limits for firms like yours. Worth 15 minutes next week?
+> **Opener:** Noticed the Crypto Associate Relationship Manager - Electronic Trading opening. When a firm grows its crypto team, venue choice and fee tier usually get locked in early. I can share what depth and maker economics look like on ExampleX for your style of flow. Open to a quick call?
 
-Each [n] links to the source of that signal. With an Anthropic API key, Claude writes the briefs and openers from the actual signals. Without one, the agent uses rule-based templates (shown above), so anyone who clones the repo can run it.
+With an Anthropic API key, Claude writes the briefs and openers from the actual signals. Without one, the agent uses rule-based templates (shown above), so anyone who clones the repo can run it.
 
 ## Run it
 
@@ -73,8 +76,8 @@ cd trading-firm-trigger-agent
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Demo: no network, no keys
-python -m trigger_agent --demo
+# 1. Sample: replays the saved snapshot of real data, no network or keys
+python -m trigger_agent --sample
 
 # 2. Live: edit config/watchlist.yaml first, then
 cp .env.example .env        # add SEC_USER_AGENT (and ANTHROPIC_API_KEY if you want Claude briefs)
@@ -96,7 +99,7 @@ Run the tests: `python -m unittest discover -s tests -t .`
 
 ## Customize
 
-- **Your targets:** add firms to `config/watchlist.yaml` with their type and job-board token (the slug in their careers URL, e.g. `boards.greenhouse.io/<token>`).
+- **Your targets:** the watchlist ships with DRW, Jump Trading, Hudson River Trading, Wintermute and Akuna Capital (job-board tokens checked 2 Dec 2026). Add firms to `config/watchlist.yaml` with their type and job-board token (the slug in their careers URL, e.g. `boards.greenhouse.io/<token>`).
 - **Your product:** the angles and openers pitch *ExampleX*, a fictional exchange. Edit `angle` in `signals.yaml` and `SYSTEM_PROMPT` in `trigger_agent/enrich.py` to match what you sell.
 - **Your scoring:** change weights, half-life and firm-type fit in `signals.yaml`.
 
@@ -112,9 +115,9 @@ trigger_agent/
   links.py         guarantees a source link on every signal
   report.py        Markdown + CSV output
   cli.py           python -m trigger_agent
-fixtures/          fictional demo data
-examples/          sample report from the demo
-tests/             unit tests for classification and scoring
+fixtures/          snapshot of real public data used by --sample
+examples/          sample report from that snapshot
+tests/             unit tests for classification, scoring and links
 ```
 
 ## Roadmap
@@ -127,4 +130,4 @@ tests/             unit tests for classification and scoring
 
 ## Notes
 
-Uses public data only. ExampleX and every firm in the demo data are fictional. Respect each source's terms: SEC EDGAR asks for a contact email in the User-Agent and fewer than 10 requests per second.
+Uses public data only. ExampleX, the exchange the openers pitch, is fictional. Job postings in the sample may have closed since the snapshot. Respect each source's terms: SEC EDGAR asks for a contact email in the User-Agent and fewer than 10 requests per second.

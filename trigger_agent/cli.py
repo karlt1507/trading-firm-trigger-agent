@@ -1,6 +1,6 @@
 """Command line entry point.
 
-    python -m trigger_agent --demo          # no network, fictional data
+    python -m trigger_agent --sample        # replay saved real snapshot, no network
     python -m trigger_agent                 # live: job boards + EDGAR + news
     python -m trigger_agent --sources jobs,edgar --top 15 --no-llm
 """
@@ -26,7 +26,8 @@ ALL_SOURCES = ["jobs", "edgar", "news"]
 def main(argv: list[str] | None = None) -> None:
     load_dotenv(ROOT / ".env")
     p = argparse.ArgumentParser(description="Find trading firms with a fresh reason to add a venue.")
-    p.add_argument("--demo", action="store_true", help="run on fictional fixture data, no network")
+    p.add_argument("--demo", "--sample", dest="demo", action="store_true",
+                   help="replay the saved snapshot of real public data, no network")
     p.add_argument("--sources", default=",".join(ALL_SOURCES), help="comma list: jobs,edgar,news")
     p.add_argument("--top", type=int, default=10, help="firms to brief and include in the report")
     p.add_argument("--no-llm", action="store_true", help="skip Claude, use rule-based briefs")
@@ -39,8 +40,9 @@ def main(argv: list[str] | None = None) -> None:
 
     print(f"Watchlist: {len(watchlist)} firms")
     if args.demo:
-        items = collectors.collect_fixtures()
-        print(f"Demo mode: {len(items)} fixture items")
+        items, as_of = collectors.collect_fixtures()
+        cfg["as_of"] = as_of
+        print(f"Sample mode: {len(items)} real items from the snapshot taken {as_of}")
     else:
         sources = {s.strip() for s in args.sources.split(",")}
         items = []
@@ -58,7 +60,7 @@ def main(argv: list[str] | None = None) -> None:
 
     ats_by_firm = {n.lower(): f.ats for f in watchlist for n in f.names() if f.ats}
     ensure_links(items, ats_by_firm, demo=args.demo)
-    signals = classify(items, cfg)
+    signals = classify(items, cfg, watchlist)
     print(f"Classified {len(signals)} buying signals")
 
     scores = score_firms(signals, watchlist, cfg)
@@ -66,8 +68,12 @@ def main(argv: list[str] | None = None) -> None:
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    stem = f"{'demo' if args.demo else 'triggers'}-{date.today().isoformat()}"
-    write_markdown(scores, out / f"{stem}.md", top_n=args.top, demo=args.demo)
+    run_date = cfg.get("as_of") or date.today()
+    stem = f"{'sample' if args.demo else 'triggers'}-{run_date.isoformat()}"
+    scored = {fs.firm.name for fs in scores}
+    no_signal = [f.name for f in watchlist if f.name not in scored]
+    write_markdown(scores, out / f"{stem}.md", top_n=args.top, demo=args.demo,
+                   run_date=run_date, no_signal=no_signal)
     write_csv(scores, out / f"{stem}.csv")
     write_signals_csv(scores, out / f"{stem}-signals.csv")
 

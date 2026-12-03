@@ -15,8 +15,8 @@ from datetime import date
 from .models import Firm, FirmScore, Signal
 
 
-def decayed(weight: float, published: date, half_life: float) -> float:
-    age = max((date.today() - published).days, 0)
+def decayed(weight: float, published: date, half_life: float, as_of: date | None = None) -> float:
+    age = max(((as_of or date.today()) - published).days, 0)
     return weight * 0.5 ** (age / half_life)
 
 
@@ -25,6 +25,7 @@ def score_firms(signals: list[Signal], watchlist: list[Firm], cfg: dict) -> list
     fit = cfg.get("firm_type_fit", {})
     half_life = cfg.get("recency_half_life_days", 14)
     stack_bonus = cfg.get("stack_bonus_per_type", 8)
+    as_of = cfg.get("as_of")
 
     by_name = {n.lower(): f for f in watchlist for n in f.names()}
     grouped: dict[str, list[Signal]] = defaultdict(list)
@@ -35,7 +36,7 @@ def score_firms(signals: list[Signal], watchlist: list[Firm], cfg: dict) -> list
     for key, sigs in grouped.items():
         firm = by_name.get(key) or Firm(name=sigs[0].firm, on_watchlist=False)
         for s in sigs:
-            s.points = round(decayed(types[s.signal_type]["weight"], s.published, half_life), 1)
+            s.points = round(decayed(types[s.signal_type]["weight"], s.published, half_life, as_of), 1)
 
         # Within a type, each extra signal counts half as much as the one before.
         total = 0.0

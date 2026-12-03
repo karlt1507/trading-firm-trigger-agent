@@ -1,23 +1,22 @@
 # How each kind of public signal is detected and weighted.
 #
-# weight:   how strongly the signal predicts a near-term venue/counterparty need (0-40)
-# keywords: matched case-insensitively against job titles / headlines / filing text
-# angle:    the sales angle this signal opens for a (fictional) exchange, "ExampleX"
+# weight:          how strongly the signal predicts a near-term venue/counterparty need (0-40)
+# keywords:        matched case-insensitively against job titles / headlines / filing text
+# requires_crypto: only counts if the item also mentions a crypto term (or the firm is crypto-native)
+# angle:           the sales angle this signal opens for a (fictional) exchange, "ExampleX"
 
-recency_half_life_days: 14     # a signal loses half its weight every N days
-lookback_days: 60              # ignore anything older than this
+recency_half_life_days: 30     # a signal loses half its weight every N days
+lookback_days: 120             # ignore anything older than this
 stack_bonus_per_type: 8        # extra points for each additional distinct signal type
+
+crypto_terms: [crypto, cryptoasset, digital asset, bitcoin, ether, stablecoin, token, defi, blockchain]
 
 signal_types:
   hiring_crypto_derivatives:
     weight: 30
-    keywords: [perpetual, perps, crypto futures, crypto options, digital asset derivatives, crypto derivatives]
+    requires_crypto: true
+    keywords: [perpetual, perps, futures, options, derivatives]
     angle: "Building a crypto derivatives book: lead with perps/futures liquidity, cross-margin and portfolio margin."
-
-  hiring_crypto_trading:
-    weight: 25
-    keywords: [crypto trader, digital asset trader, crypto trading, digital assets trading, crypto quant, crypto market making]
-    angle: "Expanding crypto trading: lead with spot depth, fee tiers for market makers and fast onboarding."
 
   hiring_execution_infra:
     weight: 18
@@ -25,29 +24,37 @@ signal_types:
     angle: "Investing in execution infrastructure: lead with FIX/WebSocket APIs, rate limits and co-location."
 
   hiring_treasury_ops:
-    weight: 12
-    keywords: [treasury, collateral, settlement, digital asset operations, crypto operations]
+    weight: 14
+    requires_crypto: true
+    keywords: [treasury, collateral, settlement, wallet, operations, accounting]
     angle: "Scaling crypto ops: lead with off-exchange settlement, custody and collateral efficiency."
+
+  hiring_crypto_trading:
+    weight: 22
+    requires_crypto: true
+    keywords: [crypto, cryptoasset, digital asset, trader, trading, research, business development, relationship]
+    angle: "Growing the crypto team: lead with spot depth, maker fee tiers and fast onboarding."
 
   new_fund_filing:
     weight: 28
     keywords: [digital asset, crypto, bitcoin, ether]
-    angle: "New fund being raised: get in early on venue selection, custody and financing before go-live."
+    angle: "New fund being raised: get in early on venue selection, custody and financing before launch."
 
   etf_market_maker:
     weight: 26
     keywords: [authorized participant, lead market maker, liquidity provider]
     angle: "Named on a crypto ETF: lead with hedging liquidity for creations/redemptions and settlement."
 
+  regulatory_license:
+    weight: 24
+    keywords: [registers as, registered with, broker-dealer, nfa member, mica license, casp authorization,
+               bitlicense, granted license, license approval]
+    angle: "Newly licensed: unlocks new products and clients; lead with regulated-venue access."
+
   funding_or_expansion_news:
     weight: 20
-    keywords: [raises, funding round, expands, launches crypto, enters crypto, new office, opens desk]
+    keywords: [raises, funding round, expands, expansion, launches crypto, enters crypto, new office, opens desk, buildout]
     angle: "Fresh capital or expansion: they're choosing new venues and counterparties now."
-
-  regulatory_license:
-    weight: 22
-    keywords: [registered with the cftc, nfa member, mica license, casp authorization, bitlicense, granted license]
-    angle: "Newly licensed: unlocks new products and clients; lead with regulated-venue access."
 
 # Multiplier by firm type: how well each type fits a derivatives-heavy exchange.
 firm_type_fit:
